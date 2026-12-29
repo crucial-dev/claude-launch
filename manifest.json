@@ -1,0 +1,29 @@
+{
+  "manifest_version": "0.3",
+  "name": "claude-launch",
+  "display_name": "Claude launch",
+  "version": "1.0.0",
+  "description": "Always open Claude in Chat or in Code, instead of the mode you used last.",
+  "long_description": "Claude Desktop reopens in whichever mode you used last. This extension makes it always start in the mode you choose. Each time you quit Claude, a small background helper sets the mode for the next start by updating Claude's own settings file and saved start page. It adds no tools to your chats.",
+  "author": { "name": "crucial-dev", "url": "https://github.com/crucial-dev" },
+  "repository": { "type": "git", "url": "https://github.com/crucial-dev/claude-launch.git" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "CLAUDE_LAUNCH_OPEN_IN_CODE": "${user_config.open_in_code}" }
+    }
+  },
+  "user_config": {
+    "open_in_code": {
+      "type": "boolean",
+      "title": "Open in Code",
+      "description": "On: Claude always starts in Code. Off: Claude always starts in Chat.",
+      "default": false
+    }
+  },
+  "compatibility": { "platforms": ["darwin", "win32"] },
+  "license": "MIT"
+}

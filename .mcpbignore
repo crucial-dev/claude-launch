@@ -1,0 +1,5 @@
+test/
+package.json
+*.mcpb
+.DS_Store
+._*
